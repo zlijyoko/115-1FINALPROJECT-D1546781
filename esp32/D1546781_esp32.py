@@ -4,7 +4,7 @@ import dht
 from machine import Pin, PWM
 from umqtt.simple import MQTTClient
 
-# ===== 設定 =====
+
 WIFI_SSID = "zlijyoko"
 WIFI_PASS = "yoko1214"
 STUDENT_ID = "D1546781"
@@ -38,7 +38,6 @@ def alarm():
         beep(1000, 0.2)
         time.sleep(0.1)
 
-# ===== 連線 =====
 def connect_wifi():
     wlan = network.WLAN(network.STA_IF)
     wlan.active(True)
