@@ -23,11 +23,13 @@
 
 ## 3. 系統架構圖、爆炸圖與接線圖
 
-![系統與網路架構圖](docs/architecture.png)
+[網路架構圖]ESP32 →（Wi-Fi）→ 熱點 →（TCP/1883）→ MQTT Broker（Mosquitto）→ Node-RED → 瀏覽器/手機
 
-![裝置爆炸圖](docs/exploded_view.png)
+[系統架構圖](115-1FINALPROJECT-D1546781/docs/系統架構圖.jpg)
 
-![麵包板接線圖](115-1FINALPROJECT-D1546781/docs/麵包板接線圖.png)
+[裝置爆炸圖](115-1FINALPROJECT-D1546781/docs/裝置設備爆炸圖.jpeg)
+
+[麵包板接線圖](115-1FINALPROJECT-D1546781/docs/麵包板接線圖.png)
 
 ## 4. MQTT Topic 規劃表
 
