@@ -11,7 +11,7 @@ TOPIC = f"{STUDENT_ID}/aita/esp32/dht11".encode()
 DHT_PIN = 4
 BUZZER_PIN = 25
 
-HUM_ALARM = 70
+HUM_ALARM = 65
 INTERVAL = 3
 
 
