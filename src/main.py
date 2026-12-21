@@ -2,6 +2,9 @@ import json
 import os
 import random
 import time
+
+import paho.mqtt.client as mqtt
+
 from sensor import (LEVEL_ALERT, classify_humidity, make_record,
                     parse_payload, retry_with_backoff)
 from storage import (daily_stats, load_records_csv, save_record_csv,
@@ -10,18 +13,19 @@ from storage import (daily_stats, load_records_csv, save_record_csv,
 STUDENT_ID = os.environ.get("STUDENT_ID", "D1546781")
 BROKER_HOST = os.environ.get("MQTT_HOST", "mqtt.clearsky.idv.tw")
 BROKER_PORT = int(os.environ.get("MQTT_PORT", "1883"))
+# Broker 帳密從環境變數讀取，不寫進程式（避免上傳 GitHub）
 MQTT_USER = os.environ.get("MQTT_USER", "")
 MQTT_PASSWORD = os.environ.get("MQTT_PASSWORD", "")
 
-TOPIC_BASE = f"{STUDENT_ID}/esp32"
-TOPIC_DATA = f"{TOPIC_BASE}/data/dht11"  
-TOPIC_CONFIG = f"{TOPIC_BASE}/config"  
-TOPIC_STATUS = f"{TOPIC_BASE}/status"  
+TOPIC_BASE = f"{STUDENT_ID}/aita/esp32"
+TOPIC_DATA = f"{TOPIC_BASE}/dht11"  # ESP32 -> PC：溫濕度
+TOPIC_CONFIG = f"{TOPIC_BASE}/config"  # PC/Dashboard -> ESP32：門檻（retain）
+TOPIC_STATUS = f"{TOPIC_BASE}/status"  # ESP32 -> Broker：online/offline（LWT）
 
 DATA_FILE = os.path.join("data", "readings.csv")
 SIM_FILE = os.path.join("data", "simulated.csv")
 STATS_FILE = os.path.join("data", "daily_stats.json")
-DEFAULT_THRESHOLD = 75
+DEFAULT_THRESHOLD = 70
 
 
 def ask_threshold(current):
@@ -89,7 +93,7 @@ def run_monitor(threshold):
     state = {"threshold": threshold, "level": None}
     client = connect_broker(threshold, state)
     if client is None:
-        print("無法連線 Broker，請確認 網路與帳密設定正常；可改用選單 4 的模擬模式。")
+        print("無法連線 Broker，請確認 網路與帳密設定正常（環境變數 MQTT_USER / MQTT_PASSWORD）；可改用選單 4 的模擬模式。")
         return
     client.loop_start()
     print("監聽中，按 Ctrl+C 結束")
@@ -166,3 +170,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

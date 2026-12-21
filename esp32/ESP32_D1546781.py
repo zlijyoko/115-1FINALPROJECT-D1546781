@@ -1,24 +1,17 @@
 import network
 import time
 import dht
+import wifi_config as cfg
 from machine import Pin, PWM
 from umqtt.simple import MQTTClient
 
-
-WIFI_SSID = "zlijyoko"
-WIFI_PASS = "yoko1214"
-STUDENT_ID = "D1546781"
-
-BROKER = "mqtt.clearsky.idv.tw"
-PORT = 1883
-MQTT_USER = "aita"
-MQTT_PASS = "AITAb109"
+STUDENT_ID = cfg.STUDENT_ID
 TOPIC = f"{STUDENT_ID}/aita/esp32/dht11".encode()
 
 DHT_PIN = 4
 BUZZER_PIN = 25
 
-HUM_ALARM = 75
+HUM_ALARM = 70
 INTERVAL = 3
 
 
@@ -42,7 +35,7 @@ def connect_wifi():
     wlan = network.WLAN(network.STA_IF)
     wlan.active(True)
     if not wlan.isconnected():
-        wlan.connect(WIFI_SSID, WIFI_PASS)
+        wlan.connect(cfg.WIFI_SSID, cfg.WIFI_PASSWORD)
         while not wlan.isconnected():
             time.sleep(0.5)
     return wlan
@@ -50,10 +43,10 @@ def connect_wifi():
 def connect_mqtt():
     c = MQTTClient(
         client_id=STUDENT_ID,
-        server=BROKER,
-        port=PORT,
-        user=MQTT_USER,
-        password=MQTT_PASS,
+        server=cfg.BROKER_HOST,
+        port=cfg.BROKER_PORT,
+        user=cfg.MQTT_USER,
+        password=cfg.MQTT_PASSWORD,
         keepalive=60
     )
     c.connect()
