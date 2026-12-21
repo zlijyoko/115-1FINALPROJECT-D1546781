@@ -14,7 +14,6 @@ BUZZER_PIN = 25
 HUM_ALARM = 65
 INTERVAL = 3
 
-
 dht_sensor = dht.DHT11(Pin(DHT_PIN))
 
 buzzer = PWM(Pin(BUZZER_PIN))
