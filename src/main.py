@@ -2,6 +2,7 @@ import csv
 import os
 from datetime import datetime
 import paho.mqtt.client as mqtt
+
 from sensor import parse_payload, is_over_threshold, average
 
 BROKER = "mqtt.clearsky.idv.tw"
@@ -11,8 +12,7 @@ TOPIC = f"{STUDENT_ID}/aita/esp32/dht11"
 CSV_FILE = "records.csv"
 DEFAULT_THRESHOLD = 70
 
-records = []   
-
+records = []        
 
 def save_record(row):
     try:
@@ -59,7 +59,7 @@ def main():
         print(f"連線失敗：{e}")
         return
     client.subscribe(TOPIC, qos=1)
-    print(f"已訂閱 {TOPIC}，門檻 {threshold}%，按 Ctrl+C 結束")
+    print(f" {TOPIC}，門檻 {threshold}%，按 Ctrl+C 結束")
 
     try:
         client.loop_forever()
