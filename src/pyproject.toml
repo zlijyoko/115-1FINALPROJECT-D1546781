@@ -1,11 +1,6 @@
 [project]
-name = "wardrobe-monitor"
+name = "wardrobe-humidity"
 version = "0.1.0"
-description = "衣櫃潮濕預警系統：ESP32 + MQTT + Node-RED"
+description = "衣櫃潮濕監測：電腦端"
 requires-python = ">=3.10"
-dependencies = [
-    "paho-mqtt>=2.0",
-]
-
-[dependency-groups]
-dev = ["pytest>=8.0"]
+dependencies = ["paho-mqtt>=2.0"]
