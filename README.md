@@ -1,6 +1,8 @@
 # 衣櫃濕度守護者
 
 學號：D1546781　姓名：曾俐珽
+GITHUB 連結：https://github.com/zlijyoko/115-1FINALPROJECT-D1546781.git
+
 
 ## 1. 解決的情境
 
